@@ -1,10 +1,96 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-<title>404</title>>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRAYON — Archive &amp; Redirect</title>
+  <script>
+    (function () {
+      var p = window.location.pathname || "/";
+      var lower = p.toLowerCase();
+      var routes = [
+        { prefix: "/aetherwake", target: "/Aetherwake" },
+        { prefix: "/genesislab", target: "/GenesisLab" },
+        { prefix: "/echoesofb612", target: "/EchoesOfB612" }
+      ];
+      for (var i = 0; i < routes.length; i++) {
+        var r = routes[i];
+        if (lower === r.prefix || lower.indexOf(r.prefix + "/") === 0) {
+          var rest = p.slice(r.prefix.length) || "/";
+          var dest = "https://grayon.github.io" + r.target + rest + window.location.search + window.location.hash;
+          if (dest !== window.location.href) {
+            window.location.replace(dest);
+            return;
+          }
+        }
+      }
+      if (lower === "/christmaswonderland" || lower.indexOf("/christmaswonderland/") === 0) {
+        window.location.replace("https://github.com/Grayon/ChristmasWonderland");
+      }
+    })();
+  </script>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      background: #080c16;
+      color: #f3eee5;
+      font-family: "Noto Serif SC", Georgia, serif;
+    }
+    main {
+      max-width: 520px;
+      text-align: center;
+    }
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: #d4ab6a;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-weight: 400;
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      margin-bottom: 14px;
+    }
+    p {
+      color: rgba(243, 238, 229, 0.58);
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px 24px;
+    }
+    a {
+      color: #f3eee5;
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(212, 171, 106, 0.65);
+    }
+    a:hover { color: #d4ab6a; }
+  </style>
 </head>
 <body>
-<script type="text/javascript" src="http://www.qq.com/404/search_children.js" charset="utf-8" homePageUrl="http://laa.pw" homePageName="回到我的主页"></script>
+  <main>
+    <div class="kicker">GRAYON · SPATIAL WORKS</div>
+    <h1>页面已归档或迁移</h1>
+    <p>旧版博客归档已下线，请前往 Grayon 空间计算开源作品集主页浏览全部 PICO OS 6 项目。</p>
+    <div class="links">
+      <a href="https://grayon.github.io/">进入作品集主页 →</a>
+      <a href="https://grayon.github.io/GenesisLab/">创世实验台</a>
+      <a href="https://grayon.github.io/EchoesOfB612/">B-612 信号</a>
+      <a href="https://grayon.github.io/Aetherwake/">逐鲸 · Aetherwake</a>
+    </div>
+  </main>
 </body>
 </html>
