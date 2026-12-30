@@ -13,7 +13,8 @@
       var routes = [
         { prefix: "/aetherwake", target: "/Aetherwake" },
         { prefix: "/genesislab", target: "/GenesisLab" },
-        { prefix: "/echoesofb612", target: "/EchoesOfB612" }
+        { prefix: "/echoesofb612", target: "/EchoesOfB612" },
+        { prefix: "/christmaswonderland", target: "/ChristmasWonderland" }
       ];
       for (var i = 0; i < routes.length; i++) {
         var r = routes[i];
@@ -25,9 +26,6 @@
             return;
           }
         }
-      }
-      if (lower === "/christmaswonderland" || lower.indexOf("/christmaswonderland/") === 0) {
-        window.location.replace("https://github.com/Grayon/ChristmasWonderland");
       }
     })();
   </script>
@@ -92,6 +90,7 @@
       <a href="https://grayon.github.io/GenesisLab/">创世实验台</a>
       <a href="https://grayon.github.io/EchoesOfB612/">B-612 信号</a>
       <a href="https://grayon.github.io/Aetherwake/">逐鲸 · Aetherwake</a>
+      <a href="https://grayon.github.io/ChristmasWonderland/">合成圣诞树</a>
     </div>
   </main>
 </body>
